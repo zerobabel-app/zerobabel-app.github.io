@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es" data-barra="cristal">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.trycloudflare.com wss://*.trycloudflare.com https://ntfy.sh wss://nos.lol wss://relay.primal.net wss://relay.snort.social; media-src 'self' blob: data: https://*.trycloudflare.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types zerobabel">
+<meta name="referrer" content="no-referrer">
+<meta name="zerobabel-pagina" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#18181a">
+<title>Traducción en directo</title>
+<link rel="icon" href="web/favicon.ico" sizes="48x48">
+<link rel="icon" href="web/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="web/icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script src="web/tema.js"></script>
+<link rel="preload" href="web/fuentes/literata-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/fuentes.css">
+<link rel="stylesheet" href="web/oyente.css">
+</head>
+<body>
+<!-- iconos:inicio (lo genera herramientas/iconos.py; no editar a mano) -->
+<svg width="0" height="0" class="defs" aria-hidden="true">
+<symbol id="i-arrow-down" viewBox="0 0 256 256"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+<symbol id="i-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-check-circle-fill" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-door-open" viewBox="0 0 256 256"><path d="M232,216H208V40a16,16,0,0,0-16-16H64A16,16,0,0,0,48,40V216H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16Zm-40,0H176V40h16ZM64,40h96V216H64Zm80,92a12,12,0,1,1-12-12A12,12,0,0,1,144,132Z"/></symbol>
+<symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
+<symbol id="i-eye-slash" viewBox="0 0 256 256"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 256 256"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 256 256"><path d="M42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,16.4,8.11,34.06,16.85,53,16.85,13.93,0,28.54-4.75,43.82-18a8,8,0,0,0,2.76-6V56A8,8,0,0,0,218.76,50c-28,24.23-51.72,12.49-79.21-1.12C111.07,34.76,78.78,18.79,42.76,50ZM216,172.25c-26.79,21.16-49.87,9.74-76.45-3.41-25-12.35-52.81-26.13-83.55-8.4V59.79c26.79-21.16,49.87-9.75,76.45,3.4,25,12.35,52.82,26.13,83.55,8.4Z"/></symbol>
+<symbol id="i-globe-simple" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"/></symbol>
+<symbol id="i-headphones" viewBox="0 0 256 256"><path d="M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88,88,0,0,1,128,40h.67a87.71,87.71,0,0,1,87,80H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h16a24,24,0,0,0,24-24V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm152,48a8,8,0,0,1-8,8H192a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24Z"/></symbol>
+<symbol id="i-lock-simple" viewBox="0 0 256 256"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></symbol>
+<symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+<symbol id="i-megaphone-fill" viewBox="0 0 256 256"><path d="M200,72H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48,48,0,0,0,200,72ZM179,207.89l0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 256 256"><path d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"/></symbol>
+<symbol id="i-notebook" viewBox="0 0 256 256"><path d="M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z"/></symbol>
+<symbol id="i-question" viewBox="0 0 256 256"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol>
+<symbol id="i-sparkle-fill" viewBox="0 0 256 256"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol>
+<symbol id="i-speaker-high-fill" viewBox="0 0 256 256"><path d="M160,32.25V223.69a8.29,8.29,0,0,1-3.91,7.18,8,8,0,0,1-9-.56l-65.57-51A4,4,0,0,1,80,176.16V79.84a4,4,0,0,1,1.55-3.15l65.57-51a8,8,0,0,1,10,.16A8.27,8.27,0,0,1,160,32.25ZM60,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H60a4,4,0,0,0,4-4V84A4,4,0,0,0,60,80Zm126.77,20.84a8,8,0,0,0-.72,11.3,24,24,0,0,1,0,31.72,8,8,0,1,0,12,10.58,40,40,0,0,0,0-52.88A8,8,0,0,0,186.74,100.84Zm40.89-26.17a8,8,0,1,0-11.92,10.66,64,64,0,0,1,0,85.34,8,8,0,1,0,11.92,10.66,80,80,0,0,0,0-106.66Z"/></symbol>
+<symbol id="i-speaker-high" viewBox="0 0 256 256"><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM32,96H72v64H32ZM144,207.64,88,164.09V91.91l56-43.55Zm54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></symbol>
+<symbol id="i-text-aa" viewBox="0 0 256 256"><path d="M87.24,52.59a8,8,0,0,0-14.48,0l-64,136a8,8,0,1,0,14.48,6.81L39.9,160h80.2l16.66,35.4a8,8,0,1,0,14.48-6.81ZM47.43,144,80,74.79,112.57,144ZM200,96c-12.76,0-22.73,3.47-29.63,10.32a8,8,0,0,0,11.26,11.36c3.8-3.77,10-5.68,18.37-5.68,13.23,0,24,9,24,20v3.22A42.76,42.76,0,0,0,200,128c-22.06,0-40,16.15-40,36s17.94,36,40,36a42.73,42.73,0,0,0,24-7.25,8,8,0,0,0,16-.75V132C240,112.15,222.06,96,200,96Zm0,88c-13.23,0-24-9-24-20s10.77-20,24-20,24,9,24,20S213.23,184,200,184Z"/></symbol>
+<symbol id="i-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="simbolo-marca" viewBox="24 24 464 464"><path fill="var(--zb-1, currentColor)" d="M44 88C44 65.91 61.91 48 84 48L428 48C450.09 48 468 65.91 468 88L468 134C468 156.09 450.09 174 428 174L366 174L139.11 271.24C130.17 275.07 122.35 263.96 128.98 256.84L206 174L84 174C61.91 174 44 156.09 44 134Z"/><path fill="var(--zb-2, currentColor)" d="M468 424C468 446.09 450.09 464 428 464L84 464C61.91 464 44 446.09 44 424L44 378C44 355.91 61.91 338 84 338L146 338L372.89 240.76C381.83 236.93 389.65 248.04 383.02 255.16L306 338L428 338C450.09 338 468 355.91 468 378Z"/></symbol>
+<symbol id="nombre-marca" viewBox="0 0 1881 292"><g transform="translate(0.000 292.000) scale(1.00000)"><path d="M0 -200L164 -200L164 -158L59.64 -42L164 -42L164 0L0 0L0 -42L104.36 -158L0 -158ZM400 -100C400 -93.98 399.47 -88.09 398.45 -82.36L244.73 -82.36C252.2 -58.95 274.12 -42 300 -42C321.12 -42 339.6 -53.29 349.74 -70.15L385.76 -48.54C368.27 -19.46 336.41 0 300 0C244.77 0 200 -44.77 200 -100C200 -155.23 244.77 -200 300 -200C349.21 -200 390.12 -164.46 398.45 -117.64C399.47 -111.91 400 -106.02 400 -100ZM355.27 -117.64C347.8 -141.05 325.88 -158 300 -158C274.12 -158 252.2 -141.05 244.73 -117.64L355.27 -117.64ZM449 -200L491 -200L491 -181.47C507.36 -193.14 527.38 -200 549 -200C557.27 -200 565.31 -199 573 -197.1L573 -152.82C565.69 -156.15 557.56 -158 549 -158C516.97 -158 491 -132.03 491 -100L491 0L449 0ZM809 -100C809 -44.77 764.23 0 709 0C653.77 0 609 -44.77 609 -100C609 -155.23 653.77 -200 709 -200C764.23 -200 809 -155.23 809 -100ZM767 -100C767 -132.03 741.03 -158 709 -158C676.97 -158 651 -132.03 651 -100C651 -67.97 676.97 -42 709 -42C741.03 -42 767 -67.97 767 -100ZM1058 -100C1058 -44.77 1013.23 0 958 0C936.38 0 916.36 -6.86 900 -18.53L900 0L858 0L858 -292L900 -292L900 -181.47C916.36 -193.14 936.38 -200 958 -200C1013.23 -200 1058 -155.23 1058 -100ZM1016 -100C1016 -132.03 990.03 -158 958 -158C925.97 -158 900 -132.03 900 -100C900 -67.97 925.97 -42 958 -42C990.03 -42 1016 -67.97 1016 -100ZM1250 -200L1292 -200L1292 0L1250 0L1250 -18.53C1233.64 -6.86 1213.62 0 1192 0C1136.77 0 1092 -44.77 1092 -100C1092 -155.23 1136.77 -200 1192 -200C1213.62 -200 1233.64 -193.14 1250 -181.47ZM1250 -100C1250 -132.03 1224.03 -158 1192 -158C1159.97 -158 1134 -132.03 1134 -100C1134 -67.97 1159.97 -42 1192 -42C1224.03 -42 1250 -67.97 1250 -100ZM1556 -100C1556 -44.77 1511.23 0 1456 0C1434.38 0 1414.36 -6.86 1398 -18.53L1398 0L1356 0L1356 -292L1398 -292L1398 -181.47C1414.36 -193.14 1434.38 -200 1456 -200C1511.23 -200 1556 -155.23 1556 -100ZM1514 -100C1514 -132.03 1488.03 -158 1456 -158C1423.97 -158 1398 -132.03 1398 -100C1398 -67.97 1423.97 -42 1456 -42C1488.03 -42 1514 -67.97 1514 -100ZM1790 -100C1790 -93.98 1789.47 -88.09 1788.45 -82.36L1634.73 -82.36C1642.2 -58.95 1664.12 -42 1690 -42C1711.12 -42 1729.6 -53.29 1739.74 -70.15L1775.76 -48.54C1758.27 -19.46 1726.41 0 1690 0C1634.77 0 1590 -44.77 1590 -100C1590 -155.23 1634.77 -200 1690 -200C1739.21 -200 1780.12 -164.46 1788.45 -117.64C1789.47 -111.91 1790 -106.02 1790 -100ZM1745.27 -117.64C1737.8 -141.05 1715.88 -158 1690 -158C1664.12 -158 1642.2 -141.05 1634.73 -117.64L1745.27 -117.64ZM1839 -292L1881 -292L1881 0L1839 0Z" fill="currentColor"/></g></symbol>
+</svg>
+<!-- iconos:fin -->
+
+<!-- Filtro del «cristal líquido» de la barra (solo lo usan Chrome, Edge y Android; los demás, esmerilado). -->
+<svg width="0" height="0" class="defs" color-interpolation-filters="sRGB" aria-hidden="true">
+  <filter id="cristal" x="0" y="0" width="100%" height="100%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="borroso"/>
+    <feImage href="web/cristal/desplazamiento.png" x="0" y="0" width="300" height="62" result="mapa"/>
+    <feDisplacementMap in="borroso" in2="mapa" scale="38" xChannelSelector="R" yChannelSelector="G" result="refractado"/>
+    <feColorMatrix in="refractado" type="saturate" values="1.7" result="saturado"/>
+    <feImage href="web/cristal/brillo.png" x="0" y="0" width="300" height="62" result="brillo"/>
+    <feComposite in="saturado" in2="brillo" operator="in" result="borde"/>
+    <feComponentTransfer in="brillo" result="brillo-suave"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+    <feBlend in="borde" in2="refractado" mode="normal" result="mezcla"/>
+    <feBlend in="brillo-suave" in2="mezcla" mode="normal"/>
+  </filter>
+</svg>
+
+<header class="cabecera">
+  <div class="sala">
+    <svg class="simbolo" aria-hidden="true"><use href="#simbolo-marca"/></svg>
+    <div class="sala-txt">
+      <button type="button" id="btn-sala" class="sala-nombre" aria-haspopup="dialog"><span id="sala-nombre"></span><svg class="ic flecha" aria-hidden="true"><use href="#i-caret-down"/></svg></button>
+      <span class="vivo" id="vivo"><i></i><span id="vivo-texto"></span></span>
+    </div>
+  </div>
+  <button type="button" id="btn-idioma" class="pastilla" aria-haspopup="dialog">
+    <svg class="ic" aria-hidden="true"><use href="#i-globe-simple"/></svg>
+    <span id="idioma-actual">…</span>
+    <svg class="ic flecha" aria-hidden="true"><use href="#i-caret-down"/></svg>
+  </button>
+</header>
+
+<div id="banda" class="banda" role="status" hidden>
+  <p id="banda-texto"></p>
+  <div class="banda-botones" id="banda-botones"></div>
+</div>
+
+<!-- Mensaje en directo del equipo (lo escribe el administrador en el panel) -->
+<div id="mensaje" class="mensaje" role="status" hidden>
+  <svg class="ic" aria-hidden="true"><use href="#i-megaphone-fill"/></svg>
+  <div class="mensaje-cuerpo"><span class="etiqueta" id="mensaje-etiqueta"></span><p id="mensaje-texto"></p><p id="mensaje-orig" class="mensaje-orig" lang="es" hidden></p></div>
+  <button type="button" class="cerrar" id="btn-cerrar-mensaje"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
+
+<main id="texto" class="texto" tabindex="0">
+  <div class="columna">
+    <div class="entrada">
+      <span class="etiqueta" id="entrada-etiqueta"></span>
+      <h1 id="nombre"></h1>
+    </div>
+    <hr class="punteado">
+    <div id="mas" class="mas" hidden><button type="button" id="btn-anteriores" class="pastilla"></button></div>
+    <div id="parrafos" aria-live="polite"></div>
+    <p id="provisional" class="provisional" hidden></p>
+    <div id="puntos" class="escribiendo" hidden aria-hidden="true"><span></span><span></span><span></span></div>
+    <section id="aviso" class="aviso" hidden>
+      <h2 id="aviso-titulo"></h2>
+      <p id="aviso-detalle"></p>
+      <div id="aviso-botones" class="aviso-botones"></div>
+    </section>
+  </div>
+</main>
+
+<div class="desvanecer" aria-hidden="true"></div>
+<button type="button" id="btn-directo" class="al-directo" hidden>
+  <svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg><span id="txt-directo"></span>
+</button>
+
+<nav class="barra" id="barra">
+  <button type="button" id="btn-voz" aria-pressed="false" hidden>
+    <svg class="ic normal" aria-hidden="true"><use href="#i-speaker-high"/></svg>
+    <svg class="ic relleno" aria-hidden="true"><use href="#i-speaker-high-fill"/></svg>
+  </button>
+  <button type="button" id="btn-resumen" hidden><svg class="ic" aria-hidden="true"><use href="#i-notebook"/></svg></button>
+  <button type="button" id="btn-anuncios" class="con-insignia" aria-haspopup="dialog" disabled>
+    <svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>
+    <span class="insignia" id="insignia-anuncios" aria-hidden="true" hidden></span>
+  </button>
+  <button type="button" id="btn-ajustes" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-text-aa"/></svg></button>
+  <button type="button" id="btn-avisar" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></button>
+</nav>
+<!-- Bocadillo que señala el botón del resumen: sale una vez por culto, cuando ya hay algo que resumir. -->
+<div class="bocadillo" id="bocadillo-resumen" role="status" hidden>
+  <button type="button" class="bocadillo-texto" id="btn-bocadillo-resumen">
+    <svg class="ic" aria-hidden="true"><use href="#i-notebook"/></svg><span id="txt-bocadillo-resumen"></span>
+  </button>
+  <button type="button" class="bocadillo-cerrar" id="btn-cerrar-bocadillo"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <span class="bocadillo-pico" id="pico-resumen" aria-hidden="true"></span>
+</div>
+<p class="aviso-pie" id="nota"></p>
+
+<!-- Selector de idiomas: pantalla completa en el móvil, ventana ancha con columnas en el ordenador -->
+<dialog id="dlg-idioma" class="hoja completa" closedby="any" aria-labelledby="dlg-idioma-titulo">
+  <div class="hoja-cab">
+    <h2 id="dlg-idioma-titulo"></h2>
+    <button type="button" class="redondo" id="btn-cerrar-idioma"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <label class="buscador">
+    <svg class="ic" aria-hidden="true"><use href="#i-magnifying-glass"/></svg>
+    <input type="search" id="buscar-idioma" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </label>
+  <p id="nota-tope" class="nota-tope" hidden></p>
+  <div class="cuerpo-hoja" id="cuerpo-idiomas"></div>
+</dialog>
+
+<dialog id="dlg-sala" class="hoja abajo" closedby="any" aria-labelledby="dlg-sala-titulo">
+  <div class="agarre" aria-hidden="true"></div>
+  <div class="hoja-cab"><h2 id="dlg-sala-titulo"></h2></div>
+  <div class="lista-salas" id="lista-salas"></div>
+</dialog>
+
+<dialog id="dlg-clave" class="hoja abajo" closedby="any" aria-labelledby="dlg-clave-titulo">
+  <form id="form-clave">
+    <div class="agarre" aria-hidden="true"></div>
+    <div class="hoja-cab">
+      <h2 id="dlg-clave-titulo"></h2>
+      <button type="button" class="redondo" id="btn-cerrar-clave"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="cuerpo-hoja">
+      <p id="clave-texto"></p>
+      <div class="campo"><label for="clave-sala" id="txt-clave-campo"></label>
+        <div class="con-ojo">
+          <input type="password" id="clave-sala" maxlength="40" required autocomplete="off" autocapitalize="off"
+            spellcheck="false" enterkeyhint="go">
+          <button type="button" class="ojo" id="btn-ver-clave" aria-pressed="false" aria-controls="clave-sala">
+            <svg class="ic normal" aria-hidden="true"><use href="#i-eye"/></svg>
+            <svg class="ic relleno" aria-hidden="true"><use href="#i-eye-slash"/></svg>
+          </button>
+        </div>
+      </div>
+      <p id="clave-error" class="detalle error-clave" role="alert"></p>
+      <div class="pie-hoja">
+        <button type="button" id="btn-clave-cancelar" class="pastilla"></button>
+        <button type="submit" id="btn-clave-entrar" class="principal"></button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-resumen" class="hoja abajo" closedby="any" aria-labelledby="dlg-resumen-titulo">
+  <div class="agarre" aria-hidden="true"></div>
+  <div class="hoja-cab">
+    <h2 id="dlg-resumen-titulo"></h2>
+    <button type="button" class="redondo" id="btn-cerrar-resumen"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cuerpo-hoja">
+    <div class="cuerpo-resumen" id="cuerpo-resumen"></div>
+    <p class="detalle" id="nota-resumen"></p>
+  </div>
+</dialog>
+
+<!-- Ajustes -->
+<dialog id="dlg-ajustes" class="hoja abajo" closedby="any" aria-labelledby="dlg-ajustes-titulo">
+  <div class="agarre" aria-hidden="true"></div>
+  <div class="hoja-cab">
+    <h2 id="dlg-ajustes-titulo"></h2>
+    <button type="button" class="redondo" id="btn-cerrar-ajustes"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cuerpo-hoja">
+    <section class="ajuste campo-nombre">
+      <label class="etiqueta" for="aj-nombre" id="txt-nombre"></label>
+      <input type="text" id="aj-nombre" class="nombre-visitante" maxlength="30" autocomplete="given-name"
+        enterkeyhint="done" aria-describedby="txt-nombre-detalle">
+      <span class="detalle" id="txt-nombre-detalle"></span>
+    </section>
+    <section class="ajuste">
+      <span class="etiqueta" id="txt-letra"></span>
+      <div class="tam">
+        <button type="button" id="btn-menos" class="redondo grande">A−</button>
+        <span id="muestra-letra" class="muestra" aria-hidden="true">Aa</span>
+        <button type="button" id="btn-mayor" class="redondo grande">A+</button>
+      </div>
+    </section>
+    <label class="ajuste fila-ajuste" id="fila-original">
+      <span><span class="t" id="txt-original"></span><span class="d" id="txt-original-detalle"></span></span>
+      <input type="checkbox" id="chk-original" class="interruptor" role="switch">
+    </label>
+    <section class="ajuste">
+      <span class="etiqueta" id="txt-tema"></span>
+      <div class="segmentos" role="radiogroup" id="grupo-tema">
+        <label><input type="radio" name="tema" value="auto"><span id="txt-tema-auto"></span></label>
+        <label><input type="radio" name="tema" value="claro"><span id="txt-tema-claro"></span></label>
+        <label><input type="radio" name="tema" value="oscuro"><span id="txt-tema-oscuro"></span></label>
+      </div>
+    </section>
+    <label class="ajuste fila-ajuste">
+      <span class="t" id="txt-contraste"></span>
+      <input type="checkbox" id="chk-contraste" class="interruptor" role="switch">
+    </label>
+    <label class="ajuste fila-ajuste">
+      <span class="t" id="txt-quieto"></span>
+      <input type="checkbox" id="chk-quieto" class="interruptor" role="switch">
+    </label>
+    <section class="ajuste" id="seccion-voz">
+      <span class="etiqueta" id="txt-voz-titulo"></span>
+      <div id="bloque-voz-tipo" hidden>
+        <span class="detalle" id="txt-voz-tipo"></span>
+        <div class="segmentos" role="radiogroup" id="grupo-voz-tipo" aria-labelledby="txt-voz-tipo">
+          <label><input type="radio" name="voz-tipo" value="natural"><span id="txt-voz-natural"></span></label>
+          <label><input type="radio" name="voz-tipo" value="movil"><span id="txt-voz-movil"></span></label>
+        </div>
+        <p class="detalle" id="txt-voz-estado" aria-live="polite"></p>
+        <label class="fila-ajuste fila-bloqueado" id="fila-bloqueado">
+          <span><span class="t" id="txt-bloqueado"></span><span class="d" id="txt-bloqueado-detalle"></span></span>
+          <input type="checkbox" id="chk-bloqueado" class="interruptor" role="switch">
+        </label>
+      </div>
+      <audio id="radio" preload="none" muted></audio>
+      <label class="campo"><span id="txt-velocidad"></span>
+        <span class="rango"><input type="range" id="rng-velocidad" min="0.6" max="1.6" step="0.1"><output id="out-velocidad"></output></span>
+      </label>
+      <label class="campo"><span id="txt-voz-elegida"></span><select id="sel-voz"></select></label>
+      <button type="button" id="btn-probar-voz" class="pastilla"></button>
+    </section>
+    <section class="ajuste" id="seccion-instalar" hidden>
+      <button type="button" id="btn-instalar" class="principal" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#i-download-simple"/></svg><span id="txt-instalar"></span>
+      </button>
+      <p id="txt-instalar-ios" class="detalle" hidden></p>
+    </section>
+    <nav class="ajuste enlaces-ajustes">
+      <button type="button" class="fila-enlace" id="btn-tutorial"><svg class="ic" aria-hidden="true"><use href="#i-question"/></svg><span id="txt-tutorial"></span><svg class="ic ir" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      <a class="fila-enlace" href="privacidad.html" id="enlace-privacidad"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span id="txt-privacidad"></span><svg class="ic ir" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </nav>
+  </div>
+</dialog>
+
+<!-- Anuncios de la organización -->
+<dialog id="dlg-anuncios" class="hoja abajo" closedby="any" aria-labelledby="dlg-anuncios-titulo">
+  <div class="agarre" aria-hidden="true"></div>
+  <div class="hoja-cab">
+    <h2 id="dlg-anuncios-titulo"></h2>
+    <button type="button" class="redondo" id="btn-cerrar-anuncios"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cuerpo-hoja" id="lista-anuncios"></div>
+</dialog>
+
+<!-- Avisar de un problema -->
+<dialog id="dlg-avisar" class="hoja abajo" closedby="any" aria-labelledby="dlg-avisar-titulo">
+  <form id="form-avisar" method="dialog">
+    <div class="agarre" aria-hidden="true"></div>
+    <div class="hoja-cab">
+      <h2 id="dlg-avisar-titulo"></h2>
+      <button type="button" class="redondo" id="btn-cerrar-avisar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="cuerpo-hoja">
+      <fieldset class="motivos" id="motivos">
+        <label><input type="radio" name="motivo" value="traduccion" required><span id="txt-motivo-traduccion"></span></label>
+        <label><input type="radio" name="motivo" value="retraso"><span id="txt-motivo-retraso"></span></label>
+        <label><input type="radio" name="motivo" value="nada"><span id="txt-motivo-nada"></span></label>
+        <label><input type="radio" name="motivo" value="otro"><span id="txt-motivo-otro"></span></label>
+      </fieldset>
+      <label class="campo"><span id="txt-nota-aviso"></span>
+        <textarea id="nota-aviso" maxlength="300" rows="3"></textarea>
+      </label>
+      <p id="resultado-aviso" class="detalle" role="status"></p>
+      <div class="pie-hoja">
+        <button type="button" id="btn-cancelar-aviso" class="pastilla"></button>
+        <button type="submit" id="btn-enviar-aviso" class="principal"></button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Bienvenida: la primera vez (y desde Ajustes › Cómo funciona). Paso 1, el idioma (el del móvil, o elegir otro);
+     pasos 2-4, el tutorial con ejemplos. Es un carrusel con desplazamiento nativo: se pasa deslizando o con los botones. -->
+<dialog id="dlg-bienvenida" class="hoja completa bienvenida" aria-labelledby="bv-titulo">
+  <div class="bv-cab">
+    <span class="etiqueta" id="bv-contador" aria-hidden="true"></span>
+    <button type="button" class="bv-saltar" id="bv-saltar"></button>
+  </div>
+  <div class="bv-pie">
+    <button type="button" class="redondo" id="bv-atras"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+    <nav class="bv-marcas" id="bv-marcas"></nav>
+    <button type="button" class="principal" id="bv-siguiente" autofocus><span id="bv-txt-siguiente"></span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+  </div>
+  <section class="bv-carrusel" id="bv-carrusel">
+    <div class="bv-pista" id="bv-pista" tabindex="0" role="group">
+      <div class="bv-paso" role="group">
+        <div class="bv-arriba">
+          <svg class="simbolo bv-simbolo" aria-hidden="true"><use href="#simbolo-marca"/></svg>
+          <span class="etiqueta" id="bv-iglesia"></span>
+        </div>
+        <h2 class="bv-titulo" id="bv-titulo"></h2>
+        <p class="bv-texto" id="bv-intro"></p>
+        <button type="button" class="bv-idioma" id="bv-idioma" aria-haspopup="dialog">
+          <span class="etiqueta" id="bv-tu-idioma"></span>
+          <span class="bv-idioma-fila">
+            <span class="bv-idioma-nombres"><span class="nativo" id="bv-idioma-nativo"></span><span class="local" id="bv-idioma-local"></span></span>
+            <span class="bv-cambiar"><span id="bv-txt-cambiar"></span><svg class="ic" aria-hidden="true"><use href="#i-caret-down"/></svg></span>
+          </span>
+        </button>
+        <p class="detalle bv-detectado" id="bv-detectado"></p>
+        <div class="bv-nombre campo-nombre">
+          <label class="etiqueta" for="bv-nombre" id="bv-txt-nombre"></label>
+          <input type="text" id="bv-nombre" class="nombre-visitante" maxlength="30" autocomplete="given-name"
+            enterkeyhint="done" aria-describedby="bv-txt-nombre-detalle">
+          <span class="detalle" id="bv-txt-nombre-detalle"></span>
+        </div>
+        <p class="bv-priv"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><span><span id="bv-priv-corta"></span> <a href="privacidad.html" id="bv-enlace-priv"></a></span></p>
+      </div>
+      <div class="bv-paso" role="group">
+        <div class="ejemplo ejemplo-texto" aria-hidden="true">
+          <p class="ej-viejo" id="ej-viejo"></p>
+          <p class="ej-nuevo"><span id="ej-escribe"></span><span class="escribiendo ej-puntos"><span></span><span></span><span></span></span></p>
+          <span class="ej-directo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-down"/></svg><span id="ej-directo"></span></span>
+        </div>
+        <h2 class="bv-titulo" id="bv-leer-titulo"></h2>
+        <p class="bv-texto" id="bv-leer-texto"></p>
+        <p class="bv-texto" id="bv-leer-subir"></p>
+      </div>
+      <div class="bv-paso" role="group">
+        <h2 class="bv-titulo" id="bv-botones-titulo"></h2>
+        <ul class="bv-lista" id="bv-lista"></ul>
+      </div>
+      <div class="bv-paso" role="group">
+        <div class="ejemplo ejemplo-original" aria-hidden="true">
+          <p class="ej-trad" id="ej-trad"></p>
+          <p class="ej-orig" id="ej-orig" lang="es"></p>
+        </div>
+        <h2 class="bv-titulo" id="bv-ia-titulo"></h2>
+        <p class="bv-texto" id="bv-ia-texto"></p>
+        <p class="bv-consejo"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg><span id="bv-consejo"></span></p>
+      </div>
+    </div>
+  </section>
+  <p class="solo-lector" id="bv-estado" role="status" aria-live="polite"></p>
+</dialog>
+
+<script type="module" src="web/oyente.js"></script>
+</body>
+</html>
