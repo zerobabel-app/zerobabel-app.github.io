@@ -1,7 +1,7 @@
 // Trabajador de la app instalable. El servidor lo sirve en la raíz (…/sw.js) con la versión puesta, para que cada
 // despliegue estrene caché. Siempre se pide primero a la red (el texto es en directo y la página cambia con cada
 // versión); la copia guardada solo se usa sin conexión, para que la app abra y muestre «Reconectando…».
-const VERSION = "0.9.1-8bdda57c37";
+const VERSION = "0.9.8-b6cb993d90";
 const CACHE = `traductor-${VERSION}`;
 const BASICOS = ["./", "web/oyente.css", "web/fuentes.css", "web/tema.js", "web/oyente.js", "web/lejos.js", "web/i18n.js", "web/icono.svg",
   "web/icono-192.png", "web/icono-512.png", "web/cristal/desplazamiento.png", "web/cristal/brillo.png",

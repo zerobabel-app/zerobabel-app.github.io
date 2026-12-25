@@ -1,0 +1,75 @@
+/* El móvil que hace de micrófono: un botón grande y poco más. Colores de la página del visitante (oyente.css). */
+:root {
+  --fondo: #eef2f7; --tarjeta: #f8fafd; --borde: rgba(20, 40, 80, .14); --texto: #18181a; --suave: #5a6578;
+  --acento: #1d55e5; --sobre-acento: #ffffff; --directo: #14783c; --pausa: #8a5200; --mal: #b3261e; --apagado: #dbe2ec;
+  --zb-1: #18181a; --zb-2: #1d55e5; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #18181a; --tarjeta: #222224; --borde: rgba(255, 255, 255, .16); --texto: #ededef; --suave: #a4a4ab;
+    --acento: #ffffff; --sobre-acento: #18181a; --directo: #32d74b; --pausa: #ffb340; --mal: #ff8a80; --apagado: #2c2c2f;
+    --zb-1: #ffffff; --zb-2: #9a9aa0; color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 400 1.0625rem/1.45 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 4px; }
+.ic { width: 22px; height: 22px; flex: none; fill: currentColor; }
+
+main { min-height: 100dvh; max-width: 30rem; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;
+  padding: max(20px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom)); }
+header { display: flex; align-items: center; gap: 12px; }
+.simbolo { width: 34px; height: 34px; flex: none; }
+h1 { margin: 0; font: inherit; min-width: 0; }
+.de { display: block; color: var(--suave); font-size: .9375rem; line-height: 1.3; }
+#sala { display: block; font-weight: 600; font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
+
+.centro { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+#mando { position: relative; display: grid; place-items: center; border-radius: 50%; touch-action: manipulation; }
+#mando > * { grid-area: 1 / 1; }
+.disco { position: relative; display: grid; place-items: center; width: min(52vw, 208px, 34vh); aspect-ratio: 1; border-radius: 50%;
+  background: var(--acento); color: var(--sobre-acento); transition: background-color .2s, scale .12s; }
+#mando:active:not(:disabled) .disco { scale: .97; }
+#mando:disabled .disco { background: var(--apagado); color: var(--suave); }
+.disco .ic { width: 38%; height: 38%; }
+[data-estado="vivo"] .disco { background: var(--tarjeta); color: var(--texto); box-shadow: inset 0 0 0 3px var(--directo); }
+[data-estado="pausa"] .disco { background: var(--pausa); color: var(--fondo); }
+/* Crece con la voz: se ve de lejos que el móvil está oyendo. */
+.onda { width: min(52vw, 208px, 34vh); aspect-ratio: 1; border-radius: 50%; background: var(--directo); opacity: 0;
+  scale: var(--voz, 1); transition: scale .1s linear; }
+[data-estado="vivo"] .onda { opacity: .28; }
+#estado { margin: 34px 0 0; font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
+[data-estado="vivo"] #estado { color: var(--directo); }
+[data-estado="pausa"] #estado { color: var(--pausa); }
+[data-estado="mal"] #estado { color: var(--mal); }
+#reloj { margin: 2px 0 0; font-variant-numeric: tabular-nums; color: var(--suave); }
+#detalle { margin: 8px 0 0; max-width: 21rem; color: var(--suave); text-wrap: balance; min-height: 3em; }
+#detalle.ojo { color: var(--texto); font-weight: 600; }
+#oido { margin: 12px 0 0; max-width: 24rem; font-size: 1rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+footer { display: flex; flex-direction: column; gap: 10px; }
+.secundario { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 20px; width: 100%;
+  border: 1px solid var(--borde); border-radius: 14px; background: var(--tarjeta); font-weight: 600; }
+.peligro { color: var(--mal); }
+dialog { width: min(24rem, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--borde); border-radius: 20px; background: var(--tarjeta);
+  color: var(--texto); text-align: center; }
+dialog::backdrop { background: rgba(8, 8, 10, .62); }
+dialog h2 { margin: 0 0 14px; font-size: 1.1875rem; line-height: 1.3; }
+dialog p { margin: 0 0 20px; color: var(--suave); }
+#qr { display: block; width: 100%; height: auto; padding: 12px; margin: 0 0 16px; border-radius: 12px; background: #ffffff; }
+.fila { display: flex; gap: 10px; }
+/* Tumbado: el botón a un lado y lo demás al otro. */
+@media (orientation: landscape) and (max-height: 520px) {
+  main { max-width: 52rem; }
+  .centro { display: grid; grid-template-columns: auto 1fr; column-gap: 34px; justify-items: start; align-content: center; text-align: left; }
+  #mando { grid-row: 1 / 6; }
+  #estado { margin-top: 0; }
+  #detalle { min-height: 0; }
+  footer { flex-direction: row; }
+}
+@media (prefers-reduced-motion: reduce) { .onda, .disco { transition: none; } }

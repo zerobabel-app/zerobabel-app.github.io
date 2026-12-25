@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.trycloudflare.com wss://*.trycloudflare.com https://ntfy.sh wss://nos.lol wss://relay.primal.net wss://relay.snort.social; media-src 'self' blob: data: https://*.trycloudflare.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types zerobabel">
+<meta name="referrer" content="no-referrer">
+<meta name="zerobabel-pagina" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="zerobabel-microfono" content="1">
+<title>Micrófono · Zerobabel</title>
+<meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="web/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="web/icono-180.png">
+<link rel="stylesheet" href="web/fuentes.css">
+<link rel="stylesheet" href="web/microfono.css">
+</head>
+<body>
+<!-- iconos:inicio (lo genera herramientas/iconos.py; no editar a mano) -->
+<svg width="0" height="0" class="defs" aria-hidden="true">
+<symbol id="i-microphone" viewBox="0 0 256 256"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 256 256"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></symbol>
+<symbol id="i-qr-code" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm0,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48ZM200,40H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-64,72V144a8,8,0,0,1,16,0v32a8,8,0,0,1-16,0Zm80-16a8,8,0,0,1-8,8H184v40a8,8,0,0,1-8,8H144a8,8,0,0,1,0-16h24V144a8,8,0,0,1,16,0v8h24A8,8,0,0,1,216,160Zm0,32v16a8,8,0,0,1-16,0V192a8,8,0,0,1,16,0Z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 256 256"><path d="M200,40H56A16,16,0,0,0,40,56V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,160H56V56H200V200Z"/></symbol>
+<symbol id="simbolo-marca" viewBox="24 24 464 464"><path fill="var(--zb-1, currentColor)" d="M44 88C44 65.91 61.91 48 84 48L428 48C450.09 48 468 65.91 468 88L468 134C468 156.09 450.09 174 428 174L366 174L139.11 271.24C130.17 275.07 122.35 263.96 128.98 256.84L206 174L84 174C61.91 174 44 156.09 44 134Z"/><path fill="var(--zb-2, currentColor)" d="M468 424C468 446.09 450.09 464 428 464L84 464C61.91 464 44 446.09 44 424L44 378C44 355.91 61.91 338 84 338L146 338L372.89 240.76C381.83 236.93 389.65 248.04 383.02 255.16L306 338L428 338C450.09 338 468 355.91 468 378Z"/></symbol>
+<symbol id="nombre-marca" viewBox="0 0 1881 292"><g transform="translate(0.000 292.000) scale(1.00000)"><path d="M0 -200L164 -200L164 -158L59.64 -42L164 -42L164 0L0 0L0 -42L104.36 -158L0 -158ZM400 -100C400 -93.98 399.47 -88.09 398.45 -82.36L244.73 -82.36C252.2 -58.95 274.12 -42 300 -42C321.12 -42 339.6 -53.29 349.74 -70.15L385.76 -48.54C368.27 -19.46 336.41 0 300 0C244.77 0 200 -44.77 200 -100C200 -155.23 244.77 -200 300 -200C349.21 -200 390.12 -164.46 398.45 -117.64C399.47 -111.91 400 -106.02 400 -100ZM355.27 -117.64C347.8 -141.05 325.88 -158 300 -158C274.12 -158 252.2 -141.05 244.73 -117.64L355.27 -117.64ZM449 -200L491 -200L491 -181.47C507.36 -193.14 527.38 -200 549 -200C557.27 -200 565.31 -199 573 -197.1L573 -152.82C565.69 -156.15 557.56 -158 549 -158C516.97 -158 491 -132.03 491 -100L491 0L449 0ZM809 -100C809 -44.77 764.23 0 709 0C653.77 0 609 -44.77 609 -100C609 -155.23 653.77 -200 709 -200C764.23 -200 809 -155.23 809 -100ZM767 -100C767 -132.03 741.03 -158 709 -158C676.97 -158 651 -132.03 651 -100C651 -67.97 676.97 -42 709 -42C741.03 -42 767 -67.97 767 -100ZM1058 -100C1058 -44.77 1013.23 0 958 0C936.38 0 916.36 -6.86 900 -18.53L900 0L858 0L858 -292L900 -292L900 -181.47C916.36 -193.14 936.38 -200 958 -200C1013.23 -200 1058 -155.23 1058 -100ZM1016 -100C1016 -132.03 990.03 -158 958 -158C925.97 -158 900 -132.03 900 -100C900 -67.97 925.97 -42 958 -42C990.03 -42 1016 -67.97 1016 -100ZM1250 -200L1292 -200L1292 0L1250 0L1250 -18.53C1233.64 -6.86 1213.62 0 1192 0C1136.77 0 1092 -44.77 1092 -100C1092 -155.23 1136.77 -200 1192 -200C1213.62 -200 1233.64 -193.14 1250 -181.47ZM1250 -100C1250 -132.03 1224.03 -158 1192 -158C1159.97 -158 1134 -132.03 1134 -100C1134 -67.97 1159.97 -42 1192 -42C1224.03 -42 1250 -67.97 1250 -100ZM1556 -100C1556 -44.77 1511.23 0 1456 0C1434.38 0 1414.36 -6.86 1398 -18.53L1398 0L1356 0L1356 -292L1398 -292L1398 -181.47C1414.36 -193.14 1434.38 -200 1456 -200C1511.23 -200 1556 -155.23 1556 -100ZM1514 -100C1514 -132.03 1488.03 -158 1456 -158C1423.97 -158 1398 -132.03 1398 -100C1398 -67.97 1423.97 -42 1456 -42C1488.03 -42 1514 -67.97 1514 -100ZM1790 -100C1790 -93.98 1789.47 -88.09 1788.45 -82.36L1634.73 -82.36C1642.2 -58.95 1664.12 -42 1690 -42C1711.12 -42 1729.6 -53.29 1739.74 -70.15L1775.76 -48.54C1758.27 -19.46 1726.41 0 1690 0C1634.77 0 1590 -44.77 1590 -100C1590 -155.23 1634.77 -200 1690 -200C1739.21 -200 1780.12 -164.46 1788.45 -117.64C1789.47 -111.91 1790 -106.02 1790 -100ZM1745.27 -117.64C1737.8 -141.05 1715.88 -158 1690 -158C1664.12 -158 1642.2 -141.05 1634.73 -117.64L1745.27 -117.64ZM1839 -292L1881 -292L1881 0L1839 0Z" fill="currentColor"/></g></symbol>
+</svg>
+<!-- iconos:fin -->
+<main data-estado="buscando">
+  <header>
+    <svg class="simbolo" aria-hidden="true"><use href="#simbolo-marca"/></svg>
+    <h1><span class="de">Micrófono</span> <span id="sala" translate="no"></span></h1>
+  </header>
+
+  <div class="centro">
+    <button type="button" id="mando" disabled><span class="onda" id="onda" aria-hidden="true"></span>
+      <span class="disco"><svg class="ic" aria-hidden="true"><use id="dibujo" href="#i-microphone"/></svg></span></button>
+    <p id="estado" role="status">Buscando el ordenador…</p>
+    <p id="reloj" hidden></p>
+    <p id="detalle"></p>
+    <p id="oido" translate="no" hidden></p>
+  </div>
+
+  <footer>
+    <button type="button" id="terminar" class="secundario peligro" hidden><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg><span>Terminar</span></button>
+    <button type="button" id="ver-qr" class="secundario" hidden><svg class="ic" aria-hidden="true"><use href="#i-qr-code"/></svg><span>QR para leer la traducción</span></button>
+  </footer>
+</main>
+
+<dialog id="hoja-qr" aria-labelledby="titulo-qr" closedby="any">
+  <h2 id="titulo-qr">QR para leer la traducción</h2>
+  <img id="qr" alt="QR para leer la traducción" width="300" height="300">
+  <button type="button" class="secundario cerrar">Cerrar</button>
+</dialog>
+<dialog id="hoja-fin" aria-labelledby="titulo-fin" closedby="any">
+  <h2 id="titulo-fin">¿Terminar la traducción?</h2>
+  <p>Los que la están leyendo verán que ha acabado.</p>
+  <div class="fila"><button type="button" class="secundario cerrar">Cancelar</button>
+    <button type="button" id="si-terminar" class="secundario peligro">Terminar</button></div>
+</dialog>
+<script type="module" src="web/microfono.js"></script>
+</body>
+</html>

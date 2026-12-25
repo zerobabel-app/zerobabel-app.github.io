@@ -8,7 +8,7 @@
 const NTFY = "https://ntfy.sh";
 const NOSTR = ["wss://nos.lol", "wss://relay.primal.net", "wss://relay.snort.social"];
 const DESTINO = /^https:\/\/([a-z0-9]+(?:-[a-z0-9]+){1,8}\.trycloudflare\.com)\/([A-Za-z0-9_-]{22})$/;
-const DIRECCION = /^([A-Za-z0-9_-]{22})(?:\.([sp])\.([A-Za-z0-9_-]{1,32}))?$/;
+const DIRECCION = /^([A-Za-z0-9_-]{22})(?:\.([spm])\.([A-Za-z0-9_-]{1,32}))?$/;
 const MAX_AVISOS = 400, MAX_TEXTO = 2048, MAX_TABLON = 1_000_000;
 
 const bytes = (texto) => new TextEncoder().encode(texto);
@@ -25,11 +25,12 @@ function juntar(...trozos) {
   return todo;
 }
 
-// Lo que va tras la almohadilla: el código y, si acaso, una sala o el código corto de una sala privada.
+// Lo que va tras la almohadilla: el código y, si acaso, una sala, el código corto de una sala privada o el del micrófono.
 export function leerDireccion(texto) {
   const m = DIRECCION.exec(texto || "");
   if (!m || aB64(deB64(m[1])) !== m[1]) return null;
-  return { codigo: m[1], sala: m[2] === "s" ? m[3] : "", privada: m[2] === "p" ? m[3] : "" };
+  return { codigo: m[1], sala: m[2] === "s" ? m[3] : "", privada: m[2] === "p" ? m[3] : "",
+    ...(m[2] === "m" ? { microfono: m[3] } : {}) };
 }
 
 // ---------------------------------------------------------------- Claves que salen del código
@@ -108,7 +109,17 @@ const lee = (k) => { try { return localStorage.getItem(k); } catch { return null
 const pon = (k, v) => { try { localStorage.setItem(k, v); } catch { /* modo privado */ } };
 
 // Al abrirla desde el icono de la pantalla de inicio no hay almohadilla: vale la última que se usó.
-const direccion = activo ? leerDireccion(location.hash.slice(1)) || leerDireccion(lee(ULTIMA)) : null;
+// En la del micrófono (microfono.html) no: su código no se queda en el móvil, solo en esta pestaña por si se recarga.
+export const esMicrofono = activo && !!document.querySelector('meta[name="zerobabel-microfono"]');
+const direccion = !activo ? null : leerDireccion(location.hash.slice(1)) || leerDireccion(esMicrofono ? pestana() : lee(ULTIMA));
+function pestana(valor) {
+  try { if (valor) sessionStorage.setItem("zb_microfono", valor); return sessionStorage.getItem("zb_microfono"); } catch { return null; }
+}
+export const microfono = (direccion && direccion.microfono) || "";
+if (esMicrofono && location.hash.length > 1) {
+  if (microfono) pestana(location.hash.slice(1));
+  history.replaceState(null, "", location.pathname + location.search);      // que no quede a la vista ni en el historial
+}
 export const sala = direccion ? direccion.sala : "";
 export const privada = direccion ? direccion.privada : "";
 export const codigo = direccion ? direccion.codigo : "";
@@ -213,7 +224,7 @@ export function asegurar(dudar = false, esperando = null) {
         if (a && a.u && !(Date.now() - (probados.get(a.u) || 0) < 8000)) {
           if (await contesta(d, a.u)) {
             base = a.u;
-            pon(ULTIMA, almohadilla.slice(1));                // solo si existe: un enlace inventado no la cambia
+            if (!esMicrofono) pon(ULTIMA, almohadilla.slice(1));      // solo si existe: un enlace inventado no la cambia
             return;
           }
           probados.set(a.u, Date.now());
@@ -232,9 +243,9 @@ export function ruta(relativa) {
   return new URL(`${base}/${relativa}`);
 }
 
-// La página fija prohíbe al navegador ejecutar nada que venga como texto; lo único que se carga así es su trabajador.
+// Las páginas prohíben al navegador ejecutar nada que venga como texto; lo único que se carga así es su trabajador.
 export function trabajador() {
-  const permiso = activo && window.trustedTypes ? trustedTypes.createPolicy("zerobabel", { createScriptURL: () => "sw.js" }) : null;
+  const permiso = window.trustedTypes ? trustedTypes.createPolicy("zerobabel", { createScriptURL: () => "sw.js" }) : null;
   return permiso ? permiso.createScriptURL("") : "sw.js";
 }
 
