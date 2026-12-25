@@ -111,7 +111,9 @@ const pon = (k, v) => { try { localStorage.setItem(k, v); } catch { /* modo priv
 // Al abrirla desde el icono de la pantalla de inicio no hay almohadilla: vale la última que se usó.
 // En la del micrófono (microfono.html) no: su código no se queda en el móvil, solo en esta pestaña por si se recarga.
 export const esMicrofono = activo && !!document.querySelector('meta[name="zerobabel-microfono"]');
-const direccion = !activo ? null : leerDireccion(location.hash.slice(1)) || leerDireccion(esMicrofono ? pestana() : lee(ULTIMA));
+// La del panel (panel.html) tampoco se mezcla con las del público: ni usa la última ni se apunta como tal.
+export const esPanel = activo && !!document.querySelector('meta[name="zerobabel-panel"]');
+const direccion = !activo ? null : leerDireccion(location.hash.slice(1)) || (esPanel ? null : leerDireccion(esMicrofono ? pestana() : lee(ULTIMA)));
 function pestana(valor) {
   try { if (valor) sessionStorage.setItem("zb_microfono", valor); return sessionStorage.getItem("zb_microfono"); } catch { return null; }
 }
@@ -224,7 +226,7 @@ export function asegurar(dudar = false, esperando = null) {
         if (a && a.u && !(Date.now() - (probados.get(a.u) || 0) < 8000)) {
           if (await contesta(d, a.u)) {
             base = a.u;
-            if (!esMicrofono) pon(ULTIMA, almohadilla.slice(1));      // solo si existe: un enlace inventado no la cambia
+            if (!esMicrofono && !esPanel) pon(ULTIMA, almohadilla.slice(1));      // solo si existe: un enlace inventado no la cambia
             return;
           }
           probados.set(a.u, Date.now());
@@ -242,6 +244,9 @@ export function ruta(relativa) {
   if (!base) throw new Error("aún no se sabe dónde está");
   return new URL(`${base}/${relativa}`);
 }
+
+// El panel no se pinta aquí: se abre en el propio servidor, que cambia esta ficha por una cookie (servidor/puerta.py).
+export const puertaDelPanel = () => (esPanel && base ? `${base}/entrar` : null);
 
 // Las páginas prohíben al navegador ejecutar nada que venga como texto; lo único que se carga así es su trabajador.
 export function trabajador() {
